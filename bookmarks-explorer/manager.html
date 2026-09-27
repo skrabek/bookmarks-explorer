@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Bookmarks Explorer</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="manager.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1 id="appTitle">Bookmarks Explorer</h1>
+    <div class="search-box">
+      <i data-icon="search" class="search-icon"></i>
+      <input id="searchInput" class="search-input" type="text" placeholder="Search bookmarks" autocomplete="off" spellcheck="false" aria-label="Search bookmarks">
+      <button id="searchClearButton" class="search-clear" type="button" title="Clear search" aria-label="Clear search" hidden><i data-icon="x"></i></button>
+    </div>
+    <button id="helpButton" class="button" type="button" title="Open help"><i data-icon="circle-help"></i><span>Help</span></button>
+  </header>
+
+  <main id="appShell" class="app-shell">
+    <aside id="folderPane" class="folder-pane" aria-label="Folders">
+      <div class="pane-toolbar">
+        <button id="foldersMenuButton" class="menu-button" type="button" aria-haspopup="menu" aria-expanded="false">Folders <i data-icon="chevron-down" class="menu-caret"></i></button>
+      </div>
+      <div id="folderTree" class="folder-tree" role="tree" aria-label="Bookmark folders" tabindex="0"></div>
+    </aside>
+
+    <div id="folderResizer" class="pane-resizer" role="separator" aria-orientation="vertical" aria-label="Resize folder panel" tabindex="-1"></div>
+
+    <section class="content-pane" aria-label="Bookmarks">
+      <div class="pane-toolbar content-toolbar">
+        <button id="organizeButton" class="menu-button" type="button" aria-haspopup="menu" aria-expanded="false">Organize <i data-icon="chevron-down" class="menu-caret"></i></button>
+        <div class="nav-buttons">
+          <button id="backButton" class="icon-button" type="button" title="Back (Alt+Left)" aria-label="Back" disabled><i data-icon="arrow-left"></i></button>
+          <button id="forwardButton" class="icon-button" type="button" title="Forward (Alt+Right)" aria-label="Forward" disabled><i data-icon="arrow-right"></i></button>
+          <button id="upButton" class="icon-button" type="button" title="Up to parent folder (Alt+Up)" aria-label="Up to parent folder"><i data-icon="arrow-up"></i></button>
+        </div>
+        <nav id="breadcrumbs" class="breadcrumbs" aria-label="Current folder"></nav>
+        <span id="selectionCount" class="selection-count" aria-live="polite" hidden></span>
+        <button id="sortButton" class="button" type="button" title="Sort this folder" aria-haspopup="menu" aria-expanded="false"><i data-icon="arrow-up-down"></i><span>Sort</span></button>
+        <button id="aiOrganizeButton" class="button" type="button" title="Organize with an AI assistant"><i data-icon="sparkles"></i><span>AI organize</span></button>
+        <button id="previewToggleButton" class="button" type="button" title="Show preview panel" aria-pressed="false"><i data-icon="panel-right"></i><span>Preview</span></button>
+      </div>
+      <div id="contentList" class="content-list" role="listbox" aria-multiselectable="true" aria-label="Bookmarks" tabindex="0"></div>
+    </section>
+
+    <div id="previewResizer" class="pane-resizer" role="separator" aria-orientation="vertical" aria-label="Resize preview panel" tabindex="-1" hidden></div>
+
+    <aside id="previewPane" class="preview-pane" aria-label="URL preview" hidden>
+      <div class="pane-toolbar preview-toolbar">
+        <button id="previewCollapseButton" class="icon-button" type="button" title="Hide preview" aria-label="Hide preview"><i data-icon="panel-right-close"></i></button>
+        <span id="previewTitle" class="preview-title">Preview</span>
+        <div class="zoom-controls">
+          <button id="previewZoomOutButton" class="icon-button" type="button" title="Zoom out" aria-label="Zoom out"><i data-icon="zoom-out"></i></button>
+          <button id="previewZoomLabel" class="zoom-label" type="button" title="Reset zoom to 100%">75%</button>
+          <button id="previewZoomInButton" class="icon-button" type="button" title="Zoom in" aria-label="Zoom in"><i data-icon="zoom-in"></i></button>
+          <button id="previewFitButton" class="icon-button" type="button" title="Fit page width to panel" aria-label="Fit to panel"><i data-icon="maximize-2"></i></button>
+        </div>
+        <button id="previewReloadButton" class="icon-button" type="button" title="Reload preview" aria-label="Reload preview"><i data-icon="rotate-cw"></i></button>
+        <button id="previewOpenButton" class="icon-button" type="button" title="Open in new tab" aria-label="Open in new tab"><i data-icon="external-link"></i></button>
+      </div>
+      <div id="previewNotice" class="preview-notice" role="note" hidden>
+        <i data-icon="triangle-alert" class="preview-notice-icon"></i>
+        <div class="preview-notice-text">
+          <strong>Previews won't work for most websites.</strong>
+          Many sites block being shown inside another page, so you'll often see a blank or "refused to connect" page. This panel is a quick-look utility — use <em>Open in new tab</em> for anything that doesn't load.
+        </div>
+        <button id="previewNoticeDismiss" class="preview-notice-dismiss" type="button">Got it</button>
+      </div>
+      <div id="previewCard" class="preview-card" hidden>
+        <span class="preview-card-icon"><img id="previewFavicon" alt=""></span>
+        <div class="preview-card-body">
+          <div id="previewCardTitle" class="preview-card-title"></div>
+          <a id="previewCardUrl" class="preview-card-url" href="#" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+      </div>
+      <div id="previewStatus" class="preview-status">Pick a bookmark to preview it.</div>
+      <div id="previewViewport" class="preview-viewport" hidden>
+        <iframe id="previewFrame" class="preview-frame" title="Bookmark preview" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+        <div id="previewLoading" class="preview-loading" hidden><span class="spinner"></span></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="app-credit">
+    <span id="statusText" class="status-text"></span>
+    <a id="supportLink" class="support-link" href="https://buy.stripe.com/8x24gB1M92LG2hneyU8Zq00" target="_blank" rel="noopener noreferrer" title="Optional tip to Skrabek via Stripe. Everything stays free."><i data-icon="heart"></i>Support the project</a>
+    <a id="creatorCreditLink" href="https://Skrabek.com" target="_blank" rel="noopener noreferrer">Designed by Skrabek</a>
+  </footer>
+
+  <div id="menu" class="menu" role="menu" hidden></div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toastMessage" class="toast-message"></span>
+    <button id="undoButton" class="toast-undo" type="button"><i data-icon="undo-2"></i>Undo</button>
+    <button id="toastCloseButton" class="toast-close" type="button" aria-label="Dismiss"><i data-icon="x"></i></button>
+  </div>
+
+  <dialog id="editDialog" class="dialog">
+    <form id="editForm" method="dialog" novalidate>
+      <h2 id="dialogTitle">Edit</h2>
+      <label id="titleLabel" class="field">
+        <span>Name</span>
+        <input id="titleField" type="text" autocomplete="off" spellcheck="false">
+      </label>
+      <label id="urlLabel" class="field">
+        <span>URL</span>
+        <input id="urlField" type="text" autocomplete="off" spellcheck="false" placeholder="https://">
+        <small id="urlError" class="field-error" hidden></small>
+      </label>
+      <label id="folderLabel" class="field">
+        <span>Folder</span>
+        <select id="folderSelect"></select>
+      </label>
+      <div class="dialog-actions">
+        <button id="cancelButton" class="button" type="button" value="cancel">Cancel</button>
+        <button id="saveButton" class="button button-primary" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirmDialog" class="dialog confirm-dialog">
+    <form method="dialog">
+      <div class="confirm-layout">
+        <span class="confirm-icon"><i data-icon="triangle-alert"></i></span>
+        <div>
+          <h2 id="confirmTitle">Are you sure?</h2>
+          <p id="confirmMessage" class="confirm-message"></p>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button class="button" type="submit" value="cancel">Cancel</button>
+        <button id="confirmAcceptButton" class="button button-danger" type="submit" value="confirm">Delete</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="aiOrganizeDialog" class="dialog ai-dialog">
+    <form method="dialog" class="ai-form">
+      <header class="dialog-header">
+        <div>
+          <h2><i data-icon="sparkles" class="title-icon"></i>AI organize bookmarks</h2>
+          <p id="aiScope" class="dialog-subtitle"></p>
+        </div>
+        <button class="icon-button" type="submit" value="cancel" title="Close" aria-label="Close"><i data-icon="x"></i></button>
+      </header>
+      <div class="ai-layout">
+        <div class="ai-steps">
+          <section class="ai-section">
+            <h3><span class="step-num">1</span>Copy the prompt</h3>
+            <p>The prompt already includes your bookmark export. Paste it into ChatGPT, Claude, or any AI assistant.</p>
+            <div class="ai-actions">
+              <button id="aiCopyPromptButton" class="button button-primary" type="button"><i data-icon="copy"></i><span>Copy prompt</span></button>
+              <span id="aiExportStats" class="ai-stats"></span>
+            </div>
+            <details class="ai-details">
+              <summary>Show prompt</summary>
+              <textarea id="aiPromptField" readonly spellcheck="false"></textarea>
+            </details>
+          </section>
+          <section class="ai-section ai-section-grow">
+            <h3><span class="step-num">2</span>Paste the AI's reply</h3>
+            <p>Paste the JSON the assistant returns. It is checked automatically.</p>
+            <textarea id="aiImportField" spellcheck="false" placeholder='{ "version": 1, "foldersToCreate": [...], "moves": [...], "unchanged": [...] }'></textarea>
+            <div id="aiValidationMessage" class="ai-validation-message" aria-live="polite"></div>
+          </section>
+        </div>
+        <section class="ai-preview-panel">
+          <h3><span class="step-num">3</span>Review and apply</h3>
+          <div id="aiPreviewOutput" class="ai-preview-output"></div>
+        </section>
+      </div>
+      <div class="dialog-actions ai-footer-actions">
+        <span class="ai-privacy"><i data-icon="info"></i>Titles, URLs and folder names are shared with the AI you paste into.</span>
+        <button class="button" type="submit" value="cancel">Cancel</button>
+        <button id="aiApplyButton" class="button button-primary" type="button" disabled>Apply changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="helpDialog" class="dialog help-dialog">
+    <form method="dialog">
+      <header class="dialog-header help-header">
+        <div>
+          <h2 id="helpTitle">Bookmarks Explorer Help</h2>
+          <p class="dialog-subtitle">A file-manager-style bookmark browser with drag-and-drop, inline editing, AI organizing, sorting, and live preview.</p>
+        </div>
+        <button class="icon-button" type="submit" value="close" title="Close help" aria-label="Close help"><i data-icon="x"></i></button>
+      </header>
+
+      <div class="help-content">
+        <section class="help-card">
+          <div class="help-card-header"><span class="help-card-icon"><i data-icon="list-tree"></i></span><h3>Getting Around</h3></div>
+          <ul>
+            <li>Click a <strong>folder</strong> in the left panel to open it. Click the chevron to expand or collapse it.</li>
+            <li>Use the <strong>Back</strong>, <strong>Forward</strong> and <strong>Up</strong> buttons, your mouse's back/forward buttons, or <kbd>Alt</kbd> + arrow keys.</li>
+            <li>Click any part of the <strong>path</strong> in the toolbar to jump to that folder.</li>
+            <li>Drag the divider between panels to resize them.</li>
+          </ul>
+        </section>
+
+        <section class="help-card">
+          <div class="help-card-header"><span class="help-card-icon"><i data-icon="external-link"></i></span><h3>Opening Bookmarks</h3></div>
+          <ul>
+            <li><strong>Double-click</strong> a bookmark's icon (or press <kbd>Enter</kbd>) to open it in a new tab.</li>
+            <li><strong>Middle-click</strong> to open it in a background tab.</li>
+            <li><strong>Double-click</strong> a folder's icon to open it.</li>
+            <li>Right-click a selection or folder to open all of its links at once.</li>
+          </ul>
+        </section>
+
+        <section class="help-card">
+          <div class="help-card-header"><span class="help-card-icon"><i data-icon="square-mouse-pointer"></i></span><h3>Selecting Items</h3></div>
+          <ul>
+            <li><kbd>Shift</kbd>-click selects a range; <kbd class="mod-key">Ctrl</kbd>-click toggles single items.</li>
+            <li>Drag over blank space to draw a <strong>selection rectangle</strong>.</li>
+            <li>Use <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Home</kbd> <kbd>End</kbd> to move, with <kbd>Shift</kbd> to extend.</li>
+            <li>Type a letter to jump to the next item starting with it.</li>
+          </ul>
+        </section>
+
+        <section class="help-card">
+          <div class="help-card-header"><span class="help-card-icon"><i data-icon="pencil"></i></span><h3>Renaming and Editing</h3></div>
+          <ul>
+            <li><strong>Double-click</strong> a name or URL to edit it in place. This works for folders in the left panel too.</li>
+            <li>Or press <kbd>F2</kbd>, or choose <em>Rename</em> / <em>Edit URL</em> from the right-click menu.</li>
+            <li>While editing a bookmark, <kbd>Tab</kbd> jumps between its name and URL.</li>
+            <li><kbd>Enter</kbd> or clicking elsewhere saves; <kbd>Esc</kbd> cancels.</li>
+          </ul>
+        </section>
+
+        <section class="help-card">
+          <div class="help-card-header"><span class="help-card-icon"><i data-icon="clipboard-paste"></i></span><h3>Copy, Cut &amp; Paste</h3></div>
+          <ul>
+            <li>Use the usual shortcuts or the right-click menu. Folders are copied with everything inside.</li>
+            <li>Copying also puts the links on your clipboard, ready to paste into other apps.</li>
+            <li><strong>Paste a URL</strong> copied from anywhere to create a new bookmark in the current folder.</li>
+          </ul>
+        </section>
+
+        <section class="help-card">
+          <div class="help-card-header"><span class="help-card-icon"><i data-icon="move"></i></span><h3>Drag and Drop</h3></div>
+          <ul>
+            <li>Drag items onto a folder in either panel to move them inside.</li>
+            <li>Drop between items to <strong>reorder</strong>; a blue line shows where they'll land.</li>
+            <li>Hover over a collapsed folder while dragging to expand it. Press <kbd>Esc</kbd> to cancel.</li>
+            <li>Drag a link from a web page onto the list to bookmark it.</li>
+          </ul>
+        </section>
+
+        <section class="help-card">
+          <div class="help-card-header"><span class="help-card-icon"><i data-icon="folder-plus"></i></span><h3>Folders</h3></div>
+          <ul>
+            <li>Right-click blank space or a folder to add a new folder; it opens ready to be named.</li>
+            <li>Select bookmarks and choose <strong>Create folder with selection</strong> to group them.</li>
+            <li>Deleting a folder that has contents asks for confirmation first.</li>
+          </ul>
+        </section>
+
+        <section class="help-card">
+          <div class="help-card-header"><span class="help-card-icon"><i data-icon="arrow-up-down"></i></span><h3>Sorting</h3></div>
+          <ul>
+            <li>Click <strong>Sort</strong> to reorder the current folder by name, URL, domain, date added, or type.</li>
+            <li>Sorting changes the saved order in your browser and applies to the current folder only.</li>
+          </ul>
+        </section>
+
+        <section class="help-card">
+          <div class="help-card-header"><span class="help-card-icon"><i data-icon="panel-right"></i></span><h3>Preview Panel</h3></div>
+          <ul>
+            <li>Click <strong>Preview</strong> to show the selected bookmark's page beside the list.</li>
+            <li>Zoom in and out, fit the page to the panel, or click the zoom level to reset to 100%.</li>
+          </ul>
+          <div class="help-callout help-callout-note">Some sites refuse to be embedded and show a blank or error page. Use <strong>Open in new tab</strong> for those.</div>
+        </section>
+
+        <section class="help-card">
+          <div class="help-card-header"><span class="help-card-icon"><i data-icon="undo-2"></i></span><h3>Undo</h3></div>
+          <ul>
+            <li>Undo works for deletes, moves, renames, pastes, sorting, new folders and AI organize.</li>
+            <li>Press the undo shortcut repeatedly to step back through recent changes.</li>
+          </ul>
+        </section>
+
+        <section class="help-card help-card-full">
+          <div class="help-card-header"><span class="help-card-icon help-card-icon-ai"><i data-icon="sparkles"></i></span><h3>AI Organize <span class="help-tag help-tag-ai">AI</span></h3></div>
+          <p class="help-card-lead">Let an AI assistant suggest a folder structure, then approve only the changes you want.</p>
+          <div class="help-ai-steps">
+            <div class="help-ai-step"><span class="step-num">1</span><div><strong>Choose what to organize</strong><p>Select items, or select nothing to use the whole current folder, then click <strong>AI organize</strong>.</p></div></div>
+            <div class="help-ai-step"><span class="step-num">2</span><div><strong>Copy the prompt</strong><p>Paste it into ChatGPT, Claude, or another assistant and send it.</p></div></div>
+            <div class="help-ai-step"><span class="step-num">3</span><div><strong>Paste the reply</strong><p>Copy the JSON it returns into the dialog. It's validated as you paste.</p></div></div>
+            <div class="help-ai-step"><span class="step-num">4</span><div><strong>Review and apply</strong><p>Untick anything you don't want, then click <strong>Apply changes</strong>. You can undo it afterwards.</p></div></div>
+          </div>
+          <div class="help-callout help-callout-warn"><strong>Privacy:</strong> bookmark titles, URLs and folder names are included in the prompt you paste into the AI. Avoid using AI organize on sensitive bookmarks.</div>
+        </section>
+
+        <section class="help-card help-card-full">
+          <div class="help-card-header"><span class="help-card-icon"><i data-icon="keyboard"></i></span><h3>Keyboard Shortcuts</h3></div>
+          <div id="helpShortcutList" class="help-shortcut-grid"></div>
+        </section>
+
+        <section class="help-card help-card-full help-support">
+          <div class="help-card-header"><span class="help-card-icon help-card-icon-support"><i data-icon="heart"></i></span><h3>Support Bookmarks Explorer</h3></div>
+          <p class="help-card-lead">Bookmarks Explorer is free, and every feature stays free. If it saves you time, you can leave an optional tip for its maker, Skrabek. Tips are processed securely by Stripe, go to Skrabek (not Google), and don't unlock anything.</p>
+          <a id="helpSupportLink" class="button" href="https://buy.stripe.com/8x24gB1M92LG2hneyU8Zq00" target="_blank" rel="noopener noreferrer"><i data-icon="heart"></i><span>Leave a tip</span></a>
+        </section>
+      </div>
+
+      <footer class="help-footer">
+        <p>Bookmarks Explorer — <a id="helpCreatorLink" href="https://Skrabek.com" target="_blank" rel="noopener noreferrer">Designed by Skrabek</a></p>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="manager.js"></script>
+</body>
+</html>

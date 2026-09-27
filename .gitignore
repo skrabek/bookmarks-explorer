@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Packaged builds and archives (build the store zip with `npm run package`)
+*.zip
+
+# Local tooling
+.claude/
+
+# OS clutter
+.DS_Store
+Thumbs.db

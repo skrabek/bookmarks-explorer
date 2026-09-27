@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Store promo tiles</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #fff;
+    }
+
+    .tile {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(600px 300px at 85% 0%, rgba(138, 180, 248, 0.45), transparent 70%),
+        linear-gradient(135deg, #2f6fd6 0%, #1f54ad 100%);
+    }
+
+    /* Faint folder shapes for texture. */
+    .tile::before,
+    .tile::after {
+      content: "";
+      position: absolute;
+      border-radius: 18px 28px 22px 22px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .icon-tile {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      box-shadow: 0 10px 30px rgba(10, 30, 70, 0.3);
+    }
+
+    .icon-tile img {
+      width: 72%;
+      height: 72%;
+    }
+
+    /* ---------- Small promo tile: 440 x 280 ---------- */
+    .small {
+      width: 440px;
+      height: 280px;
+      padding: 38px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .small::before {
+      width: 220px;
+      height: 170px;
+      right: -60px;
+      bottom: -50px;
+    }
+
+    .small::after {
+      width: 120px;
+      height: 92px;
+      right: 120px;
+      top: -40px;
+    }
+
+    .small .icon-tile {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+    }
+
+    .small h1 {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .small p {
+      margin: 10px 0 0;
+      font-size: 17px;
+      opacity: 0.9;
+    }
+
+    /* ---------- Marquee: 1400 x 560 ---------- */
+    .marquee {
+      width: 1400px;
+      height: 560px;
+    }
+
+    .marquee::before {
+      width: 420px;
+      height: 320px;
+      left: -120px;
+      bottom: -160px;
+    }
+
+    .marquee::after {
+      width: 200px;
+      height: 150px;
+      left: 470px;
+      top: -70px;
+    }
+
+    .marquee-copy {
+      position: absolute;
+      left: 76px;
+      top: 50%;
+      width: 560px;
+      transform: translateY(-50%);
+    }
+
+    .marquee .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 26px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .marquee .icon-tile {
+      width: 52px;
+      height: 52px;
+      border-radius: 13px;
+    }
+
+    .marquee h1 {
+      margin: 0;
+      font-size: 50px;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+    }
+
+    .marquee p {
+      margin: 18px 0 26px;
+      font-size: 21px;
+      line-height: 1.4;
+      opacity: 0.9;
+    }
+
+    .chips {
+      display: flex;
+      gap: 10px;
+    }
+
+    .chips span {
+      padding: 7px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .shot {
+      position: absolute;
+      left: 660px;
+      top: 64px;
+      width: 900px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 40px 90px rgba(5, 20, 50, 0.45);
+      background: #fff;
+    }
+
+    .shot .bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      background: #f3f5f8;
+      border-bottom: 1px solid #dde2e8;
+    }
+
+    .shot .bar span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ff5f57;
+    }
+
+    .shot .bar span:nth-child(2) {
+      background: #febc2e;
+    }
+
+    .shot .bar span:nth-child(3) {
+      background: #28c840;
+    }
+
+    .shot img {
+      display: block;
+      width: 100%;
+    }
+
+    body[data-tile="small"] .marquee,
+    body[data-tile="marquee"] .small {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <section class="tile small">
+    <div class="icon-tile"><img src="/marketing-site/assets/icons/app-icon.svg" alt=""></div>
+    <h1>Bookmarks<br>Explorer</h1>
+    <p>Organize your bookmarks like files.</p>
+  </section>
+
+  <section class="tile marquee">
+    <div class="marquee-copy">
+      <div class="brand"><div class="icon-tile"><img src="/marketing-site/assets/icons/app-icon.svg" alt=""></div>Bookmarks Explorer</div>
+      <h1>Organize your<br>bookmarks like files.</h1>
+      <p>Drag and drop, double-click editing, search, sorting, <span style="white-space:nowrap">multi-level</span> undo and optional AI organizing.</p>
+      <div class="chips"><span>Free</span><span>Private</span><span>Dark mode</span></div>
+    </div>
+    <div class="shot">
+      <div class="bar"><span></span><span></span><span></span></div>
+      <img id="shot" alt="">
+    </div>
+  </section>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    document.body.dataset.tile = params.get("tile") || "small";
+    const shot = params.get("shot");
+    if (shot) document.getElementById("shot").src = shot;
+  </script>
+</body>
+</html>

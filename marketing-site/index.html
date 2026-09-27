@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Bookmarks Explorer | Organize Chrome bookmarks like files</title>
+  <meta name="description" content="Bookmarks Explorer gives Chrome bookmarks a fast, file-manager-style home: drag and drop, inline editing, multi-level undo, search, sorting, preview, and AI-assisted organizing. Try it live in your browser.">
+  <meta property="og:title" content="Bookmarks Explorer 2.0">
+  <meta property="og:description" content="Organize your Chrome bookmarks like files. Try the full app live, right on the page.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/icons/app-icon.svg">
+  <link rel="icon" href="assets/icons/app-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Bookmarks Explorer home">
+      <img src="assets/icons/app-icon.svg" alt="" aria-hidden="true">
+      <span>Bookmarks Explorer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#try">Try it</a>
+      <a href="features.html">Features</a>
+      <a href="changelog.html">What's new</a>
+      <a href="privacy.html">Privacy</a>
+      <a class="nav-tip donate-link" href="#" title="Leave an optional tip"><i data-icon="heart"></i><span>Tip</span></a>
+      <a class="button button-primary button-small store-link" href="#"><i data-icon="download"></i><span>Add to Chrome</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero section-shell">
+      <a class="version-badge reveal" href="changelog.html"><span>New</span> Version 2.0 — rebuilt from the ground up <i data-icon="arrow-right"></i></a>
+      <h1 class="reveal">Organize your bookmarks<br>like files.</h1>
+      <p class="hero-subtitle reveal">Bookmarks Explorer gives Chrome's bookmarks a proper file-manager home: a folder tree, drag and drop, double-click editing, search, sorting, undo, and optional AI organizing.</p>
+      <div class="hero-actions reveal">
+        <a id="primaryCta" class="button button-primary button-large store-link" href="#">
+          <img id="primaryCtaIcon" src="assets/icons/app-icon.svg" alt="" aria-hidden="true">
+          <span id="primaryCtaLabel">Add to Chrome — it's free</span>
+        </a>
+        <a class="button button-secondary button-large" href="#try"><i data-icon="mouse-pointer-click"></i><span>Try it live</span></a>
+      </div>
+      <p class="support-note reveal" id="browserSupportNote">Free. Works entirely in your browser — no account, no tracking.</p>
+      <div class="works-with reveal" aria-label="Works in Chrome, Edge, Brave and Opera">
+        <span>Works in</span>
+        <img src="assets/icons/browser-chrome.svg" alt="Chrome" title="Chrome" width="26" height="26">
+        <img src="assets/icons/browser-edge.svg" alt="Edge" title="Edge" width="26" height="26">
+        <img src="assets/icons/browser-brave.svg" alt="Brave" title="Brave" width="26" height="26">
+        <img src="assets/icons/browser-opera.svg" alt="Opera" title="Opera" width="26" height="26">
+      </div>
+      <ul class="hero-points reveal" aria-label="Highlights">
+        <li><i data-icon="shield-check"></i>Your bookmarks never leave your browser</li>
+        <li><i data-icon="undo-2"></i>Undo almost anything</li>
+        <li><i data-icon="moon"></i>Light and dark mode</li>
+      </ul>
+    </section>
+
+    <section id="try" class="playground-section section-shell" aria-labelledby="tryTitle">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Try it</p>
+        <h2 id="tryTitle">Drag it. Rename it. Undo it.</h2>
+      </div>
+
+      <div class="playground-layout">
+        <div class="playground-window">
+          <div class="window-bar" aria-hidden="true">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="window-address"><i data-icon="lock"></i>chrome-extension://bookmarks-explorer/manager.html</span>
+          </div>
+          <div class="playground-frame-wrap">
+            <iframe id="playgroundFrame" class="playground-frame" src="playground/index.html" title="Bookmarks Explorer live demo" allow="clipboard-write" loading="lazy"></iframe>
+            <div id="playgroundCover" class="playground-cover">
+              <button id="playgroundStart" class="button button-primary button-large" type="button"><i data-icon="mouse-pointer-click"></i><span>Click to start</span></button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="tour" aria-labelledby="tourTitle">
+          <div class="tour-header">
+            <h3 id="tourTitle">Try these</h3>
+            <span id="tourCount" class="tour-count">0 of 10</span>
+          </div>
+          <div class="tour-progress" aria-hidden="true"><span id="tourBar"></span></div>
+          <ol id="tourList" class="tour-list"></ol>
+          <div id="tourDone" class="tour-done" hidden>
+            <i data-icon="party-popper"></i>
+            <strong>You've tried everything!</strong>
+            <p>Like it? Install it and organize your real bookmarks.</p>
+            <a class="button button-primary store-link" href="#"><i data-icon="download"></i><span>Add to Chrome</span></a>
+            <a class="tour-tip donate-link" href="#"><i data-icon="heart"></i>or leave a tip</a>
+          </div>
+          <div class="tour-footer">
+            <p id="tourActivity" class="tour-activity" aria-live="polite"></p>
+            <button id="playgroundReset" class="button button-ghost button-small" type="button"><i data-icon="rotate-ccw"></i><span>Reset demo</span></button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="features" class="features-section section-shell" aria-labelledby="featuresTitle">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Everything in one place</p>
+        <h2 id="featuresTitle">Works the way your files already do.</h2>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <span class="feature-icon"><i data-icon="folder-tree"></i></span>
+          <h3>Folder tree &amp; path bar</h3>
+          <p>Browse nested folders, jump anywhere from the clickable path, and use Back, Forward and Up — including your mouse's side buttons.</p>
+          <button class="try-link" type="button" data-task="folder">Try it <i data-icon="arrow-right"></i></button>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-icon"><i data-icon="move"></i></span>
+          <h3>Real drag and drop</h3>
+          <p>Drag one item or fifty. A blue line shows exactly where they'll land, folders open as you hover, and Esc cancels.</p>
+          <button class="try-link" type="button" data-task="drag">Try it <i data-icon="arrow-right"></i></button>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-icon"><i data-icon="pencil"></i></span>
+          <h3>Double-click to edit</h3>
+          <p>Double-click any name or URL to change it in place. Tab jumps between name and URL; Enter saves.</p>
+          <button class="try-link" type="button" data-task="rename">Try it <i data-icon="arrow-right"></i></button>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-icon"><i data-icon="undo-2"></i></span>
+          <h3>Multi-level undo</h3>
+          <p>Deleted the wrong folder? Sorted by accident? Press undo — again and again — to step back through your changes.</p>
+          <button class="try-link" type="button" data-task="undo">Try it <i data-icon="arrow-right"></i></button>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-icon"><i data-icon="search"></i></span>
+          <h3>Search everything</h3>
+          <p>Search titles and URLs in every folder at once. Matches are highlighted and each result shows where it lives.</p>
+          <button class="try-link" type="button" data-task="search">Try it <i data-icon="arrow-right"></i></button>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-icon"><i data-icon="arrow-up-down"></i></span>
+          <h3>One-click sorting</h3>
+          <p>Sort a folder by name, URL, domain, date added, or folders first. Changed your mind? Undo.</p>
+          <button class="try-link" type="button" data-task="sort">Try it <i data-icon="arrow-right"></i></button>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-icon"><i data-icon="clipboard-paste"></i></span>
+          <h3>Copy, cut, paste, duplicate</h3>
+          <p>Works on whole folders. Copying also puts the links on your clipboard, and pasting any URL creates a bookmark.</p>
+          <button class="try-link" type="button" data-task="context">Try it <i data-icon="arrow-right"></i></button>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-icon"><i data-icon="square-mouse-pointer"></i></span>
+          <h3>Select like a desktop</h3>
+          <p>Shift-click ranges, Ctrl/⌘-click to pick, or drag a box over blank space. Type a letter to jump to it.</p>
+          <button class="try-link" type="button" data-task="multi">Try it <i data-icon="arrow-right"></i></button>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-icon feature-icon-ai"><i data-icon="sparkles"></i></span>
+          <h3>AI organize, your way</h3>
+          <p>Copy a prompt into any AI assistant, paste its reply, and approve each suggested folder and move with checkboxes.</p>
+          <button class="try-link" type="button" data-task="ai">Try it <i data-icon="arrow-right"></i></button>
+        </article>
+      </div>
+    </section>
+
+    <section id="shortcuts" class="shortcuts-section section-shell" aria-labelledby="shortcutsTitle">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Keyboard friendly</p>
+        <h2 id="shortcutsTitle">Try a shortcut.</h2>
+      </div>
+      <div class="shortcuts-layout reveal">
+        <div class="shortcut-pad" id="shortcutPad" tabindex="0" role="application" aria-label="Shortcut tester. Press a keyboard shortcut.">
+          <div class="pad-keys" id="padKeys"><kbd>?</kbd></div>
+          <p class="pad-result" id="padResult">Click here, then press a shortcut</p>
+          <p class="pad-hint" id="padHint"></p>
+        </div>
+        <div class="shortcut-table-wrap">
+          <div class="platform-toggle" role="group" aria-label="Keyboard layout">
+            <button type="button" data-platform="win" aria-pressed="true">Windows / Linux</button>
+            <button type="button" data-platform="mac" aria-pressed="false">macOS</button>
+          </div>
+          <ul class="shortcut-table" id="shortcutTable"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="ai-section section-shell" aria-labelledby="aiTitle">
+      <div class="ai-copy reveal">
+        <p class="eyebrow"><i data-icon="sparkles"></i> AI-assisted, you're in control</p>
+        <h2 id="aiTitle">Let AI suggest folders. You approve every change.</h2>
+        <p>Bookmarks Explorer never talks to an AI service by itself. You copy one prompt into the assistant you prefer, paste back its reply, and tick the changes you want.</p>
+        <ol class="ai-steps">
+          <li><span class="step-num">1</span><div><strong>Copy the prompt</strong><span>It already includes the bookmarks you picked.</span></div></li>
+          <li><span class="step-num">2</span><div><strong>Paste the reply</strong><span>It's checked instantly. Bad JSON never gets applied.</span></div></li>
+          <li><span class="step-num">3</span><div><strong>Review and apply</strong><span>Untick anything you don't like. Undo it all with one click.</span></div></li>
+        </ol>
+        <button id="aiTryButton" class="button button-primary" type="button"><i data-icon="sparkles"></i><span>Try it with a sample reply</span></button>
+      </div>
+      <div class="ai-visual reveal" aria-hidden="true">
+        <div class="ai-mock">
+          <div class="ai-mock-head"><i data-icon="sparkles"></i> Review and apply <span>9 of 10 changes selected</span></div>
+          <div class="ai-mock-row"><i data-icon="chevron-down"></i><input type="checkbox" checked tabindex="-1"><span class="mock-folder"></span>Read later</div>
+          <div class="ai-mock-row d1"><i data-icon="chevron-down"></i><input type="checkbox" checked tabindex="-1"><span class="mock-folder"></span>Cooking <em class="badge badge-new">New folder</em></div>
+          <div class="ai-mock-row d2"><input type="checkbox" checked tabindex="-1"><span class="mock-fav" style="--c:#b4532a">S</span>Sourdough starter troubleshooting <em class="badge badge-move">Move</em></div>
+          <div class="ai-mock-row d2"><input type="checkbox" checked tabindex="-1"><span class="mock-fav" style="--c:#1d7a57">W</span>Weeknight pasta recipes <em class="badge badge-move">Move</em></div>
+          <div class="ai-mock-row d1"><i data-icon="chevron-down"></i><input type="checkbox" checked tabindex="-1"><span class="mock-folder"></span>Web development <em class="badge badge-new">New folder</em></div>
+          <div class="ai-mock-row d2"><input type="checkbox" checked tabindex="-1"><span class="mock-fav" style="--c:#2f6fd6">C</span>CSS grid complete guide <em class="badge badge-move">Move</em></div>
+          <div class="ai-mock-row d2 muted"><input type="checkbox" tabindex="-1"><span class="mock-fav" style="--c:#7b4bc4">J</span>JavaScript event loop explained <em class="badge badge-skip">Skipped</em></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="new" class="whats-new section-shell" aria-labelledby="newTitle">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Version 2.0</p>
+        <h2 id="newTitle">Rebuilt to feel instant.</h2>
+        <p>Same classic look, a brand-new engine, and a long list of fixes.</p>
+      </div>
+      <div class="new-grid">
+        <article class="new-card reveal"><i data-icon="zap"></i><h3>No more flicker</h3><p>Clicking and selecting no longer redraws the whole list. Big folders stay smooth.</p></article>
+        <article class="new-card reveal"><i data-icon="history"></i><h3>Undo, again and again</h3><p>Step back through recent changes, including renames, sorts and AI organize.</p></article>
+        <article class="new-card reveal"><i data-icon="navigation"></i><h3>Back, Forward, Up</h3><p>Plus a clickable path bar, and your mouse's side buttons just work.</p></article>
+        <article class="new-card reveal"><i data-icon="link"></i><h3>Paste or drop a link</h3><p>Paste a URL, or drag a link in from a web page, to bookmark it instantly.</p></article>
+        <article class="new-card reveal"><i data-icon="moon"></i><h3>Dark mode</h3><p>Follows your system setting automatically.</p></article>
+        <article class="new-card reveal"><i data-icon="keyboard"></i><h3>Keyboard everywhere</h3><p>Arrow keys in both panels, type-to-find, menu navigation, and more.</p></article>
+      </div>
+      <p class="center reveal"><a class="button button-secondary" href="changelog.html"><i data-icon="scroll-text"></i><span>Read the full changelog</span></a></p>
+    </section>
+
+    <aside class="tip-banner reveal section-shell">
+      <span class="tip-banner-icon"><i data-icon="heart"></i></span>
+      <div>
+        <strong>Made by one person, free for everyone.</strong>
+        <p>No ads, no upsells, no locked features. If Bookmarks Explorer saves you time, a tip keeps the improvements coming.</p>
+      </div>
+      <a class="button button-secondary donate-link" href="#"><i data-icon="heart"></i><span>Leave a tip</span></a>
+    </aside>
+
+    <section id="faq" class="faq-section section-shell" aria-labelledby="faqTitle">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faqTitle">Good to know</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details>
+          <summary>Does it replace Chrome's bookmarks?<i data-icon="chevron-down"></i></summary>
+          <p>No. It's a better window onto the same bookmarks. Every change is made through Chrome's own bookmark system, so it syncs and shows up everywhere Chrome shows bookmarks.</p>
+        </details>
+        <details>
+          <summary>Does my bookmark data go anywhere?<i data-icon="chevron-down"></i></summary>
+          <p>No. Everything happens locally in your browser. There's no account, no analytics and no server. The only time bookmark data leaves is if you choose to paste the AI organize prompt into an AI assistant yourself.</p>
+        </details>
+        <details>
+          <summary>Which AI does AI organize use?<i data-icon="chevron-down"></i></summary>
+          <p>Whichever you like — ChatGPT, Claude, Gemini, or another assistant. The extension doesn't connect to any of them; you copy the prompt over and paste the reply back.</p>
+        </details>
+        <details>
+          <summary>Why doesn't the preview panel show most websites?<i data-icon="chevron-down"></i></summary>
+          <p>Many sites tell browsers not to display them inside another page, for security. The preview panel respects that, so it's best thought of as a quick-look utility. <em>Open in new tab</em> always works.</p>
+        </details>
+        <details>
+          <summary>What if I make a mistake?<i data-icon="chevron-down"></i></summary>
+          <p>Press the undo shortcut or click <em>Undo</em> in the message that appears. Undo covers deletes, moves, renames, pastes, sorting, new folders and AI organize, and you can press it repeatedly.</p>
+        </details>
+        <details>
+          <summary>Is it really free?<i data-icon="chevron-down"></i></summary>
+          <p>Yes. Every feature is free, with no ads and no accounts. If it saves you time, you can <a class="donate-link" href="#">leave an optional tip</a> for its maker, Skrabek. Tips are processed securely by Stripe and don't unlock anything extra.</p>
+        </details>
+        <details>
+          <summary>Does it work in Edge, Brave or Opera?<i data-icon="chevron-down"></i></summary>
+          <p>It's built for Chrome. Other Chromium browsers that can install extensions from the Chrome Web Store generally work too.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="cta-strip section-shell reveal">
+      <div>
+        <h2>Give your bookmarks a proper home.</h2>
+        <p>Free, private, and it opens with one click on the toolbar.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="button button-primary button-large store-link" href="#"><i data-icon="download"></i><span>Add to Chrome</span></a>
+        <a class="button button-tip donate-link" href="#"><i data-icon="heart"></i><span>Leave a tip</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><img src="assets/icons/app-icon.svg" alt="" aria-hidden="true"> Bookmarks Explorer 2.0</p>
+    <nav aria-label="Footer navigation">
+      <a href="features.html">Features &amp; help</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="privacy.html">Privacy</a>
+      <a class="donate-link footer-tip" href="#"><i data-icon="heart"></i>Support the project</a>
+      <a href="https://Skrabek.com" target="_blank" rel="noopener noreferrer">Designed by Skrabek</a>
+    </nav>
+  </footer>
+
+  <script src="assets/icons.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

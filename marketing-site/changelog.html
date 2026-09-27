@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>What's New | Bookmarks Explorer</title>
+  <meta name="description" content="Everything that changed in Bookmarks Explorer 2.0: a ground-up rebuild with multi-level undo, back/forward navigation, dark mode, smoother drag and drop, and many fixes.">
+  <meta property="og:title" content="What's new in Bookmarks Explorer 2.0">
+  <meta property="og:description" content="A ground-up rebuild. Same classic look, much smoother.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/icons/app-icon.svg">
+  <link rel="icon" href="assets/icons/app-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Bookmarks Explorer home">
+      <img src="assets/icons/app-icon.svg" alt="" aria-hidden="true">
+      <span>Bookmarks Explorer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html#try">Try it</a>
+      <a href="features.html">Features</a>
+      <a href="changelog.html" aria-current="page">What's new</a>
+      <a href="privacy.html">Privacy</a>
+      <a class="nav-tip donate-link" href="#" title="Leave an optional tip"><i data-icon="heart"></i><span>Tip</span></a>
+      <a class="button button-primary button-small store-link" href="#"><i data-icon="download"></i><span>Add to Chrome</span></a>
+    </nav>
+  </header>
+
+  <main id="main" class="subpage">
+    <section class="page-hero section-shell">
+      <p class="eyebrow">Changelog</p>
+      <h1>What's new</h1>
+      <p>Same classic look, a brand-new engine. <a href="index.html#try">Try 2.0 now</a>.</p>
+      <div class="changelog-filters" role="group" aria-label="Show sections">
+        <button type="button" data-filter="all" aria-pressed="true">Everything</button>
+        <button type="button" data-filter="changed-behaviour" aria-pressed="false">Changed behaviour</button>
+        <button type="button" data-filter="new" aria-pressed="false">New</button>
+        <button type="button" data-filter="smoother-and-faster" aria-pressed="false">Smoother</button>
+        <button type="button" data-filter="fixed" aria-pressed="false">Fixed</button>
+      </div>
+    </section>
+
+    <article class="changelog section-shell" id="changelog">
+<!-- CHANGELOG:START -->
+<section class="release"><header class="release-header"><h2>Version 2.0</h2><time>2026-09-26</time></header>
+<p>A ground-up rebuild of Bookmarks Explorer. Same classic look, now much smoother, easier to use, and far less buggy.</p>
+<section class="cl-group" data-group="changed-behaviour"><h3><i data-icon="repeat"></i>Changed behaviour</h3>
+<ul><li>
+<strong>More ways to edit.</strong> Double-click still edits any name or URL in place. <strong>F2</strong> and new <strong>Rename</strong> / <strong>Edit URL</strong> menu items now start an edit too, <strong>Tab</strong> switches between a bookmark's name and URL while editing, and editable text shows a soft highlight on hover.
+</li><li>
+<strong>Clicking away from a rename saves it</strong> instead of throwing it away. <strong>Esc</strong> still cancels.
+</li><li>
+<strong>"Open" opens a new tab.</strong> It used to replace the Bookmarks Explorer tab itself with the bookmark.
+</li><li>
+<strong>New folders open straight into rename mode</strong> right where they're created, instead of opening a separate dialog.
+</li><li>
+<strong>Pasting keeps original names</strong> unless a same-named item is already in the folder. Only then is a "(1)" prefix added.
+</li><li>
+<strong>AI organize is simpler.</strong> It's now one "Copy prompt" step (the prompt already contains your bookmarks), and the reply is checked automatically as you paste. The separate Validate and Preview buttons are gone.
+</li></ul>
+</section>
+<section class="cl-group" data-group="new"><h3><i data-icon="circle-plus"></i>New</h3>
+<ul><li>
+<strong>Back, Forward and Up buttons</strong> in the toolbar, plus a <strong>clickable folder path</strong> so you can jump to any parent folder. The browser's back/forward buttons, mouse side buttons, <strong>Alt+←/→</strong> and <strong>Alt+↑</strong> all work.
+</li><li>
+<strong>Multi-level undo:</strong> press the undo shortcut repeatedly to step back through recent changes. Undo now also covers renames, URL edits, new folders, new bookmarks and duplicates.
+</li><li>
+<strong>Paste a URL to bookmark it:</strong> copy a link from anywhere, then paste into the list to add it to the current folder.
+</li><li>
+<strong>Drag links in</strong> from a web page or the address bar to create bookmarks.
+</li><li>
+<strong>Search improvements:</strong> matching text is highlighted, each result shows the folder it lives in, you can search multiple words, and <strong>Show in folder</strong> jumps to where a result lives.
+</li><li>
+<strong>Dark mode</strong> that follows your system setting.
+</li><li>
+<strong>Resizable folder panel.</strong> Drag the divider between panels; double-click a divider to reset it.
+</li><li>
+<strong>More keyboard support:</strong>
+<ul><li>
+Arrow keys, Home/End and Page Up/Down in both panels.
+</li><li>
+<strong>Enter</strong> opens the selection; type a letter to jump to the next matching item.
+</li><li>
+<strong>Ctrl/⌘+D</strong> duplicates; <strong>Backspace</strong> (Windows/Linux) goes up a folder.
+</li><li>
+<strong>Shift+F10</strong> or the Menu key opens the right-click menu.
+</li></ul>
+</li><li>
+<strong>Keyboard navigation in menus:</strong> arrow keys, Enter and Esc.
+</li><li>
+<strong>More right-click options:</strong>
+<ul><li>
+Open in new window, and Open in incognito window.
+</li><li>
+Copy link address, and Edit URL.
+</li><li>
+Move to…, and New folder inside.
+</li><li>
+Expand all / Collapse all (from the Folders menu).
+</li></ul>
+</li><li>
+<strong>Confirmation before opening more than 15 tabs</strong> at once.
+</li><li>
+<strong>Optional tip link.</strong> A "Support the project" link in the footer and Help lets you leave a tip for the developer via Stripe. After about five minutes of use, a small one-time card also mentions it; dismiss it and it never returns. Everything stays free, and nothing is locked behind it.
+</li><li>
+<strong>Status bar</strong> showing how many folders and bookmarks are in the current folder, or how many search results there are.
+</li><li>
+<strong>Preview panel:</strong> a one-time notice explaining that most websites block embedded previews and the panel is a quick-look utility, plus a loading indicator, a clickable page link in the header, click the zoom level to reset it to 100%, and clearer messages when a site can't be previewed.
+</li></ul>
+</section>
+<section class="cl-group" data-group="smoother-and-faster"><h3><i data-icon="zap"></i>Smoother and faster</h3>
+<ul><li>
+<strong>No more flicker:</strong> clicking or selecting no longer redraws the whole list, so favicons stop flashing and large folders stay responsive.
+</li><li>
+<strong>Faster bulk changes:</strong> sorting, pasting, undo and AI organize now apply everything in one go instead of redrawing after every single move.
+</li><li>
+<strong>Rebuilt drag and drop:</strong>
+<ul><li>
+A clear drop line and folder highlight show where items will land.
+</li><li>
+A count badge appears when dragging several items.
+</li><li>
+The list scrolls automatically near its edges, and collapsed folders open when you hover over them.
+</li><li>
+<strong>Esc</strong> cancels a drag.
+</li></ul>
+</li><li>
+<strong>Rubber-band selection</strong> scrolls the list automatically and stays lined up while scrolling.
+</li><li>
+<strong>Resizing the preview panel</strong> no longer "drops" the divider when the mouse moves quickly.
+</li><li>
+<strong>Refreshed icons</strong> throughout, now using <a href="https://lucide.dev" target="_blank" rel="noopener noreferrer">Lucide</a>.
+</li></ul>
+</section>
+<section class="cl-group" data-group="fixed"><h3><i data-icon="wrench"></i>Fixed</h3>
+<ul><li>
+<strong>Undo:</strong>
+<ul><li>
+Info messages (like "Copied") no longer cancel a pending undo.
+</li><li>
+Undoing a move, sort, AI organize or "Create folder with selection" now puts items back in exactly their original position.
+</li></ul>
+</li><li>
+<strong>Help page:</strong>
+<ul><li>
+The keyboard shortcut list now displays properly.
+</li><li>
+The help text now matches how the app actually behaves.
+</li></ul>
+</li><li>
+<strong>Menus and layout:</strong>
+<ul><li>
+Right-click and dropdown menus no longer run off the edge of the screen.
+</li><li>
+Toolbar buttons no longer get squeezed off-screen when the preview panel is open.
+</li></ul>
+</li><li>
+<strong>Keyboard:</strong>
+<ul><li>
+<strong>Alt+↑</strong> (go to parent folder) now works.
+</li><li>
+Arrow keys now navigate the folder tree.
+</li></ul>
+</li><li>
+<strong>Folders:</strong>
+<ul><li>
+Folder names in the Move dialog are indented correctly again.
+</li></ul>
+</li><li>
+<strong>URLs and root folders:</strong>
+<ul><li>
+URLs typed without <code>https://</code> (like <code>example.com</code>) are accepted everywhere.
+</li><li>
+The root folders (Bookmarks bar, Other bookmarks, Mobile bookmarks) can no longer be picked for rename, move or delete. Chrome doesn't allow those changes.
+</li></ul>
+</li><li>
+<strong>AI organize preview:</strong> the preview now shows the correct name for the folder being organized.
+</li><li>
+<strong>Preview panel:</strong> sites in the preview can no longer navigate the Bookmarks Explorer tab away.
+</li><li>
+<strong>Icons:</strong> the extension icon is now properly square at every size, so it no longer looks squashed in the toolbar and on the extensions page.
+</li></ul>
+</section>
+<section class="cl-group" data-group="under-the-hood"><h3><i data-icon="cog"></i>Under the hood</h3>
+<ul><li>
+The single 4,800-line script is now organized into focused modules in <code>src/</code>, built with esbuild (<code>npm run build</code>).
+</li><li>
+Replaced the <code>@dnd-kit</code> drag-and-drop library with a small built-in implementation; the built script shrank from 446 KB to 160 KB.
+</li><li>
+Added <code>dev/</code>, a test page with a mock Chrome bookmarks API for trying the interface in a normal browser tab (<code>npm run harness</code>).
+</li><li>
+The 1.0.5 source is kept in <code>legacy/</code> for reference.
+</li><li>
+No new permissions. The tip link opens Stripe in a new tab only when clicked; the extension never handles payment details.
+</li></ul>
+</section>
+</section>
+<section class="release"><header class="release-header"><h2>Version 1.0.5</h2></header>
+<p>Previous release.</p>
+</section>
+<!-- CHANGELOG:END -->
+    </article>
+
+    <aside class="tip-banner reveal section-shell">
+      <span class="tip-banner-icon"><i data-icon="heart"></i></span>
+      <div>
+        <strong>Enjoying 2.0?</strong>
+        <p>This rebuild was a labour of love. If it's made your bookmarks easier, an optional tip is always appreciated.</p>
+      </div>
+      <a class="button button-secondary donate-link" href="#"><i data-icon="heart"></i><span>Leave a tip</span></a>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p><img src="assets/icons/app-icon.svg" alt="" aria-hidden="true"> Bookmarks Explorer 2.0</p>
+    <nav aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="privacy.html">Privacy</a>
+      <a class="donate-link footer-tip" href="#"><i data-icon="heart"></i>Support the project</a>
+      <a href="https://Skrabek.com" target="_blank" rel="noopener noreferrer">Designed by Skrabek</a>
+    </nav>
+  </footer>
+
+  <script src="assets/icons.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "bookmarks-explorer",
+  "version": "2.0.0",
+  "description": "Bookmarks Explorer browser extension.",
+  "scripts": {
+    "build": "esbuild ./src/main.js --bundle --format=iife --target=chrome120 --outfile=manager.js",
+    "harness": "node dev/make-harness.js",
+    "site": "npm run build && node scripts/build-site.js",
+    "store-assets": "npm run site && node scripts/build-store-assets.js",
+    "package": "npm run build && node scripts/package.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "lucide": "^1.48.0",
+    "puppeteer-core": "^25.12.0"
+  }
+}

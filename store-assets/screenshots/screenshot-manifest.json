@@ -1,0 +1,177 @@
+[
+  {
+    "index": 1,
+    "id": "main-explorer-view",
+    "title": "Main Bookmarks Explorer interface",
+    "file": "C:\\Users\\skrab\\Documents\\Experiments\\classic-bookmark-manager-v7\\classic-bookmark-manager-v7\\store-assets\\screenshots\\01-main-explorer-view.png",
+    "size": "1280x800"
+  },
+  {
+    "index": 2,
+    "id": "folder-tree-navigation",
+    "title": "Folder tree navigation",
+    "file": "C:\\Users\\skrab\\Documents\\Experiments\\classic-bookmark-manager-v7\\classic-bookmark-manager-v7\\store-assets\\screenshots\\02-folder-tree-navigation.png",
+    "size": "1280x800"
+  },
+  {
+    "index": 3,
+    "id": "inline-bookmark-title-edit",
+    "title": "Inline bookmark title editing",
+    "file": "C:\\Users\\skrab\\Documents\\Experiments\\classic-bookmark-manager-v7\\classic-bookmark-manager-v7\\store-assets\\screenshots\\03-inline-bookmark-title-edit.png",
+    "size": "1280x800"
+  },
+  {
+    "index": 4,
+    "id": "inline-bookmark-url-edit",
+    "title": "Inline bookmark URL editing",
+    "file": "C:\\Users\\skrab\\Documents\\Experiments\\classic-bookmark-manager-v7\\classic-bookmark-manager-v7\\store-assets\\screenshots\\04-inline-bookmark-url-edit.png",
+    "size": "1280x800"
+  },
+  {
+    "index": 5,
+    "id": "bookmark-context-menu",
+    "title": "Bookmark context menu",
+    "file": "C:\\Users\\skrab\\Documents\\Experiments\\classic-bookmark-manager-v7\\classic-bookmark-manager-v7\\store-assets\\screenshots\\05-bookmark-context-menu.png",
+    "size": "1280x800"
+  },
+  {
+    "index": 6,
+    "id": "folder-context-menu",
+    "title": "Folder context menu",
+    "file": "C:\\Users\\skrab\\Documents\\Experiments\\classic-bookmark-manager-v7\\classic-bookmark-manager-v7\\store-assets\\screenshots\\06-folder-context-menu.png",
+    "size": "1280x800"
+  },
+  {
+    "index": 7,
+    "id": "blank-space-context-menu",
+    "title": "Blank-space bookmark panel menu",
+    "file": "C:\\Users\\skrab\\Documents\\Experiments\\classic-bookmark-manager-v7\\classic-bookmark-manager-v7\\store-assets\\screenshots\\07-blank-space-context-menu.png",
+    "size": "1280x800"
+  },
+  {
+    "index": 8,
+    "id": "drag-bookmark-into-folder",
+    "title": "Drag bookmark into folder",
+    "file": "C:\\Users\\skrab\\Documents\\Experiments\\classic-bookmark-manager-v7\\classic-bookmark-manager-v7\\store-assets\\screenshots\\08-drag-bookmark-into-folder.png",
+    "size": "1280x800"
+  },
+  {
+    "index": 9,
+    "id": "reorder-bookmarks",
+    "title": "Reorder bookmarks in the current folder",
+    "file": "C:\\Users\\skrab\\Documents\\Experiments\\classic-bookmark-manager-v7\\classic-bookmark-manager-v7\\store-assets\\screenshots\\09-reorder-bookmarks.png",
+    "size": "1280x800"
+  },
+  {
+    "index": 10,
+    "id": "sort-menu",
+    "title": "Sort current folder menu",
+    "file": "C:\\Users\\skrab\\Documents\\Experiments\\classic-bookmark-manager-v7\\classic-bookmark-manager-v7\\store-assets\\screenshots\\10-sort-menu.png",
+    "size": "1280x800"
+  },
+  {
+    "index": 11,
+    "id": "preview-blocked-fallback",
+    "title": "Blocked preview fallback",
+    "file": "C:\\Users\\skrab\\Documents\\Experiments\\classic-bookmark-manager-v7\\classic-bookmark-manager-v7\\store-assets\\screenshots\\11-preview-blocked-fallback.png",
+    "size": "1280x800"
+  },
+  {
+    "index": 12,
+    "id": "preview-live-page",
+    "title": "Expanded preview panel",
+    "file": "C:\\Users\\skrab\\Documents\\Experiments\\classic-bookmark-manager-v7\\classic-bookmark-manager-v7\\store-assets\\screenshots\\12-preview-live-page.png",
+    "size": "1280x800"
+  },
+  {
+    "index": 13,
+    "id": "copy-paste-folder",
+    "title": "Copy and paste support",
+    "file": "C:\\Users\\skrab\\Documents\\Experiments\\classic-bookmark-manager-v7\\classic-bookmark-manager-v7\\store-assets\\screenshots\\13-copy-paste-folder.png",
+    "size": "1280x800"
+  },
+  {
+    "index": 14,
+    "id": "create-folder-with-selection",
+    "title": "Create folder with selection",
+    "file": "C:\\Users\\skrab\\Documents\\Experiments\\classic-bookmark-manager-v7\\classic-bookmark-manager-v7\\store-assets\\screenshots\\14-create-folder-with-selection.png",
+    "size": "1280x800"
+  },
+  {
+    "index": 15,
+    "id": "delete-folder-confirmation",
+    "title": "Folder delete confirmation",
+    "file": "C:\\Users\\skrab\\Documents\\Experiments\\classic-bookmark-manager-v7\\classic-bookmark-manager-v7\\store-assets\\screenshots\\15-delete-folder-confirmation.png",
+    "size": "1280x800"
+  },
+  {
+    "index": 16,
+    "id": "undo-after-action",
+    "title": "Undo after an action",
+    "file": "C:\\Users\\skrab\\Documents\\Experiments\\classic-bookmark-manager-v7\\classic-bookmark-manager-v7\\store-assets\\screenshots\\16-undo-after-action.png",
+    "size": "1280x800"
+  },
+  {
+    "index": 17,
+    "id": "ai-organize-copy-steps",
+    "title": "AI organize copy steps",
+    "file": "C:\\Users\\skrab\\Documents\\Experiments\\classic-bookmark-manager-v7\\classic-bookmark-manager-v7\\store-assets\\screenshots\\17-ai-organize-copy-steps.png",
+    "size": "1280x800"
+  },
+  {
+    "index": 18,
+    "id": "ai-organize-paste-validate",
+    "title": "AI organize paste and validate",
+    "file": "C:\\Users\\skrab\\Documents\\Experiments\\classic-bookmark-manager-v7\\classic-bookmark-manager-v7\\store-assets\\screenshots\\18-ai-organize-paste-validate.png",
+    "size": "1280x800"
+  },
+  {
+    "index": 19,
+    "id": "ai-organize-preview-tree",
+    "title": "AI organize preview tree",
+    "file": "C:\\Users\\skrab\\Documents\\Experiments\\classic-bookmark-manager-v7\\classic-bookmark-manager-v7\\store-assets\\screenshots\\19-ai-organize-preview-tree.png",
+    "size": "1280x800"
+  },
+  {
+    "index": 20,
+    "id": "ai-organize-checkbox-approval",
+    "title": "AI organize checkbox approval",
+    "file": "C:\\Users\\skrab\\Documents\\Experiments\\classic-bookmark-manager-v7\\classic-bookmark-manager-v7\\store-assets\\screenshots\\20-ai-organize-checkbox-approval.png",
+    "size": "1280x800"
+  },
+  {
+    "index": 21,
+    "id": "help-screen",
+    "title": "Help screen",
+    "file": "C:\\Users\\skrab\\Documents\\Experiments\\classic-bookmark-manager-v7\\classic-bookmark-manager-v7\\store-assets\\screenshots\\21-help-screen.png",
+    "size": "1280x800"
+  },
+  {
+    "index": 22,
+    "id": "mac-shortcuts",
+    "title": "macOS shortcut labels",
+    "file": "C:\\Users\\skrab\\Documents\\Experiments\\classic-bookmark-manager-v7\\classic-bookmark-manager-v7\\store-assets\\screenshots\\22-mac-shortcuts.png",
+    "size": "1280x800"
+  },
+  {
+    "index": 23,
+    "id": "windows-shortcuts",
+    "title": "Windows and Linux shortcut labels",
+    "file": "C:\\Users\\skrab\\Documents\\Experiments\\classic-bookmark-manager-v7\\classic-bookmark-manager-v7\\store-assets\\screenshots\\23-windows-shortcuts.png",
+    "size": "1280x800"
+  },
+  {
+    "index": 24,
+    "id": "search-results",
+    "title": "Search results",
+    "file": "C:\\Users\\skrab\\Documents\\Experiments\\classic-bookmark-manager-v7\\classic-bookmark-manager-v7\\store-assets\\screenshots\\24-search-results.png",
+    "size": "1280x800"
+  },
+  {
+    "index": 25,
+    "id": "final-overview",
+    "title": "Full overview",
+    "file": "C:\\Users\\skrab\\Documents\\Experiments\\classic-bookmark-manager-v7\\classic-bookmark-manager-v7\\store-assets\\screenshots\\25-final-overview.png",
+    "size": "1280x800"
+  }
+]

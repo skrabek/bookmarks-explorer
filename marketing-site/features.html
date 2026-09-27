@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Features and Help | Bookmarks Explorer</title>
+  <meta name="description" content="How to use Bookmarks Explorer: folder navigation, drag and drop, double-click editing, copy and paste, undo, sorting, search, preview, AI organize and keyboard shortcuts.">
+  <meta property="og:title" content="Bookmarks Explorer Features and Help">
+  <meta property="og:description" content="A practical guide to every Bookmarks Explorer feature and shortcut.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/icons/app-icon.svg">
+  <link rel="icon" href="assets/icons/app-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Bookmarks Explorer home">
+      <img src="assets/icons/app-icon.svg" alt="" aria-hidden="true">
+      <span>Bookmarks Explorer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html#try">Try it</a>
+      <a href="features.html" aria-current="page">Features</a>
+      <a href="changelog.html">What's new</a>
+      <a href="privacy.html">Privacy</a>
+      <a class="nav-tip donate-link" href="#" title="Leave an optional tip"><i data-icon="heart"></i><span>Tip</span></a>
+      <a class="button button-primary button-small store-link" href="#"><i data-icon="download"></i><span>Add to Chrome</span></a>
+    </nav>
+  </header>
+
+  <main id="main" class="subpage">
+    <section class="page-hero section-shell">
+      <p class="eyebrow">Features and help</p>
+      <h1>Use bookmarks like files.</h1>
+      <p>Browse, edit and organize your bookmarks the way you manage files. <a href="index.html#try">Try it now</a>.</p>
+      <div class="help-toolbar">
+        <label class="help-search">
+          <i data-icon="search"></i>
+          <input id="helpFilter" type="search" placeholder="Filter help, e.g. “undo” or “rename”" autocomplete="off" aria-label="Filter help topics">
+        </label>
+        <div class="platform-toggle" role="group" aria-label="Keyboard layout">
+          <button type="button" data-platform="win" aria-pressed="true">Windows / Linux</button>
+          <button type="button" data-platform="mac" aria-pressed="false">macOS</button>
+        </div>
+      </div>
+      <p id="helpEmpty" class="help-empty" hidden>No help topics match that. Try a different word.</p>
+    </section>
+
+    <section class="help-grid section-shell" id="helpGrid">
+      <article class="help-card" data-keywords="navigate folder tree back forward up path breadcrumb history mouse resize panel">
+        <span class="help-card-icon"><i data-icon="folder-tree"></i></span>
+        <h2>Getting around</h2>
+        <p>Click a folder in the left panel to open it; click the chevron to expand or collapse it. Use the arrow keys in the tree to move between folders.</p>
+        <p>The <strong>Back</strong>, <strong>Forward</strong> and <strong>Up</strong> buttons, your mouse's side buttons, and <kbd>Alt</kbd>+<kbd>←</kbd>/<kbd>→</kbd>/<kbd>↑</kbd> move through your folder history. Click any part of the path to jump there.</p>
+        <p>Drag the divider between panels to resize them; double-click it to reset.</p>
+      </article>
+
+      <article class="help-card" data-keywords="open tab window incognito double-click middle click enter background">
+        <span class="help-card-icon"><i data-icon="external-link"></i></span>
+        <h2>Opening bookmarks</h2>
+        <p><strong>Double-click</strong> a bookmark's icon, or press <kbd>Enter</kbd>, to open it in a new tab. <strong>Middle-click</strong> opens it in a background tab.</p>
+        <p>Right-click for <em>Open in new window</em>, <em>Open in incognito window</em>, or to open every link in a selection or folder at once. You'll be asked before more than 15 tabs open.</p>
+      </article>
+
+      <article class="help-card" data-keywords="select selection shift ctrl command click range rectangle marquee type letter keyboard">
+        <span class="help-card-icon"><i data-icon="square-mouse-pointer"></i></span>
+        <h2>Selecting items</h2>
+        <p>Click to select, <kbd>Shift</kbd>-click for a range, <kbd class="mod">Ctrl</kbd>-click to add or remove single items, or drag a box over blank space. The list scrolls as you drag near its edges.</p>
+        <p>Use the arrow keys, <kbd>Home</kbd>, <kbd>End</kbd> and <kbd>Page Up/Down</kbd> (with <kbd>Shift</kbd> to extend), or type a letter to jump to the next matching item.</p>
+      </article>
+
+      <article class="help-card" data-keywords="rename edit name url title double-click inline f2 tab enter escape">
+        <span class="help-card-icon"><i data-icon="pencil"></i></span>
+        <h2>Renaming and editing</h2>
+        <p><strong>Double-click</strong> any name or URL to edit it in place — including folders in the left panel. You can also press <kbd>F2</kbd>, or choose <em>Rename</em> or <em>Edit URL</em> from the right-click menu.</p>
+        <p><kbd>Enter</kbd> or clicking elsewhere saves; <kbd>Esc</kbd> cancels. While editing a bookmark, <kbd>Tab</kbd> jumps between its name and URL.</p>
+      </article>
+
+      <article class="help-card" data-keywords="copy cut paste duplicate clipboard url link add bookmark">
+        <span class="help-card-icon"><i data-icon="clipboard-paste"></i></span>
+        <h2>Copy, cut, paste and duplicate</h2>
+        <p>Use the usual shortcuts or the right-click menu. Folders are copied with everything inside them. A “(1)” prefix is only added when an item with the same name is already there.</p>
+        <p>Copying also puts the links on your clipboard for other apps, and <strong>pasting a URL</strong> copied from anywhere creates a new bookmark. <kbd class="mod">Ctrl</kbd>+<kbd>D</kbd> duplicates.</p>
+      </article>
+
+      <article class="help-card" data-keywords="drag drop move reorder folder tree auto expand scroll escape link web page">
+        <span class="help-card-icon"><i data-icon="move"></i></span>
+        <h2>Drag and drop</h2>
+        <p>Drag items onto a folder in either panel, or onto the path bar, to move them inside. Drop between items to reorder — a blue line shows exactly where they'll land.</p>
+        <p>Hover over a collapsed folder to open it, drag near an edge to scroll, and press <kbd>Esc</kbd> to cancel. You can also drag a link in from a web page to bookmark it.</p>
+      </article>
+
+      <article class="help-card" data-keywords="new folder add create selection group rename">
+        <span class="help-card-icon"><i data-icon="folder-plus"></i></span>
+        <h2>Folders</h2>
+        <p>Right-click blank space or a folder and choose <em>New folder</em>. It appears ready to be named.</p>
+        <p>Select some bookmarks and choose <em>Create folder with selection</em> to group them. Deleting a folder that has contents asks for confirmation first.</p>
+      </article>
+
+      <article class="help-card" data-keywords="sort order name url domain date added newest oldest folders first">
+        <span class="help-card-icon"><i data-icon="arrow-up-down"></i></span>
+        <h2>Sorting</h2>
+        <p>Click <strong>Sort</strong> to reorder the current folder by name, URL, domain, newest or oldest, folders first or bookmarks first.</p>
+        <p>Sorting changes the saved order in Chrome and only affects the folder you're viewing. Undo puts it back.</p>
+      </article>
+
+      <article class="help-card" data-keywords="search find filter results highlight show in folder">
+        <span class="help-card-icon"><i data-icon="search"></i></span>
+        <h2>Search</h2>
+        <p>Press <kbd class="mod">Ctrl</kbd>+<kbd>F</kbd> and type. Titles and URLs in every folder are searched; several words narrow the results.</p>
+        <p>Each result shows its folder. Right-click one and choose <em>Show in folder</em> to jump to it. <kbd>Esc</kbd> clears the search.</p>
+      </article>
+
+      <article class="help-card" data-keywords="undo mistake revert restore history ctrl z">
+        <span class="help-card-icon"><i data-icon="undo-2"></i></span>
+        <h2>Undo</h2>
+        <p>Undo covers deletes, moves, renames, URL edits, pastes, duplicates, sorting, new folders and AI organize.</p>
+        <p>Click <em>Undo</em> in the message that appears, or press <kbd class="mod">Ctrl</kbd>+<kbd>Z</kbd> repeatedly to step back through recent changes.</p>
+      </article>
+
+      <article class="help-card" data-keywords="preview panel iframe zoom fit blocked embed open new tab">
+        <span class="help-card-icon"><i data-icon="panel-right"></i></span>
+        <h2>Preview panel</h2>
+        <p>Click <strong>Preview</strong> (or <kbd class="mod">Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) to show the selected bookmark's page beside the list. Zoom in and out, fit it to the panel, or click the zoom level to reset.</p>
+        <div class="callout warning"><i data-icon="triangle-alert"></i><span><strong>Most websites block previews.</strong> Many sites refuse to be shown inside another page, so the preview is a quick-look utility. <em>Open in new tab</em> always works.</span></div>
+      </article>
+
+      <article class="help-card" data-keywords="right click context menu keyboard shift f10 menu key">
+        <span class="help-card-icon"><i data-icon="menu"></i></span>
+        <h2>Right-click menus</h2>
+        <p>Right-click bookmarks, folders, a selection, or blank space to see the actions that apply. Menus work with the keyboard too: open one with <kbd>Shift</kbd>+<kbd>F10</kbd> or the Menu key, then use the arrow keys and <kbd>Enter</kbd>.</p>
+      </article>
+
+      <article class="help-card help-wide" data-keywords="ai organize chatgpt claude gemini prompt json review apply privacy">
+        <span class="help-card-icon help-card-icon-ai"><i data-icon="sparkles"></i></span>
+        <h2>AI organize</h2>
+        <p>Select some items, or nothing to use the whole current folder, then click <strong>AI organize</strong>. Copy the prompt — it already includes your bookmarks — into ChatGPT, Claude or another assistant, and paste its JSON reply back. The reply is checked as you paste.</p>
+        <p>Review the proposed folders and moves, untick anything you don't want, and click <strong>Apply</strong>. One undo reverts the whole thing.</p>
+        <div class="callout warning"><i data-icon="triangle-alert"></i><span><strong>Privacy:</strong> the prompt includes bookmark titles, URLs and folder names. Only use AI organize on bookmarks you're comfortable sharing with that assistant.</span></div>
+      </article>
+
+      <article class="help-card help-wide" data-keywords="keyboard shortcuts keys hotkeys">
+        <span class="help-card-icon"><i data-icon="keyboard"></i></span>
+        <h2>Keyboard shortcuts</h2>
+        <ul class="shortcut-table" id="shortcutTable"></ul>
+        <p class="small-print"><a href="index.html#shortcuts">Try them out</a></p>
+      </article>
+    </section>
+
+    <aside class="tip-banner reveal section-shell">
+      <span class="tip-banner-icon"><i data-icon="heart"></i></span>
+      <div>
+        <strong>Everything here is free.</strong>
+        <p>If a feature above saves you time, you can leave an optional tip for its maker, Skrabek.</p>
+      </div>
+      <a class="button button-secondary donate-link" href="#"><i data-icon="heart"></i><span>Leave a tip</span></a>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p><img src="assets/icons/app-icon.svg" alt="" aria-hidden="true"> Bookmarks Explorer 2.0</p>
+    <nav aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="privacy.html">Privacy</a>
+      <a class="donate-link footer-tip" href="#"><i data-icon="heart"></i>Support the project</a>
+      <a href="https://Skrabek.com" target="_blank" rel="noopener noreferrer">Designed by Skrabek</a>
+    </nav>
+  </footer>
+
+  <script src="assets/icons.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
