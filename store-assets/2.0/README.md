@@ -30,40 +30,41 @@ All screenshots and tiles are 24-bit PNGs without transparency, as the store req
 
 **Description:**
 
-> Bookmarks Explorer gives your Chrome bookmarks a proper file-manager home. Browse folders in a tree, work with bookmarks in a clean list, and organize everything the way you already organize files.
+> Bookmarks Explorer is a clean, file-manager-style bookmark manager for Chrome.
 >
-> WHAT'S NEW IN 2.0
-> A ground-up rebuild: same classic look, much smoother, and far easier to use.
+> Browse your bookmarks in a familiar folder-tree layout, search across every folder, edit names and URLs inline, move things with drag and drop, and undo mistakes — with an optional AI-assisted workflow for organizing large collections.
+>
+> NEW IN 2.0
+> • Rebuilt from the ground up: smoother, faster, no flicker
+> • Multi-level undo — step back through deletes, moves, renames, sorts and more
 > • Back, Forward and Up buttons, plus a clickable folder path
-> • Multi-level undo for deletes, moves, renames, sorting and more
-> • Rebuilt drag and drop with clear drop indicators
-> • Paste a URL or drag in a link to bookmark it instantly
-> • Dark mode that follows your system
+> • Paste a URL or drag in a link from a web page to bookmark it instantly
+> • Dark mode that follows your system setting
 >
 > FEATURES
-> • Folder tree with expand/collapse and keyboard navigation
-> • Drag and drop one bookmark or many, into folders or to reorder
-> • Double-click any name or URL to edit it in place
-> • Copy, cut, paste and duplicate bookmarks and whole folders
-> • Search every folder at once, with highlighted matches
-> • Sort a folder by name, URL, domain, date added, or type
+> • Folder tree and bookmark list side by side, with resizable panels
+> • Search titles and URLs across every folder, with highlighted matches
+> • Double-click any bookmark name, URL or folder name to edit it in place
+> • Drag and drop bookmarks and folders into folders, or drop between items to reorder
 > • Select like a desktop: Shift-click, Ctrl/⌘-click, or drag a box
-> • Open one or many bookmarks in tabs, a new window, or incognito
-> • Optional preview panel (many sites don't allow embedded previews)
-> • Full keyboard shortcuts
+> • Copy, cut, paste and duplicate bookmarks or entire folders, including everything inside
+> • Create a new folder from selected bookmarks
+> • Sort the current folder by name, URL, domain, date added, folders first or bookmarks first
+> • Open bookmarks in new tabs, a new window or an incognito window — or open a whole folder at once
+> • Keyboard shortcuts on Windows, Linux and macOS, plus mouse back and forward buttons
+> • Optional preview panel for a quick look at a bookmark (many websites don't allow embedded previews; "Open in new tab" always works)
 >
-> AI ORGANIZE — YOU STAY IN CONTROL
-> Copy a ready-made prompt into ChatGPT, Claude or any AI assistant, paste its reply back, and approve each suggested folder and move with checkboxes. The extension never sends your bookmarks anywhere by itself.
+> AI ORGANIZE — OPTIONAL AND YOU'RE IN CONTROL
+> Copy a ready-made prompt into the AI assistant of your choice (like ChatGPT or Claude), paste its reply back, preview the proposed folders and moves, approve changes with checkboxes, and apply only what you select. One undo reverts it all.
+> Bookmarks Explorer never sends bookmark data to any AI service by itself. You choose what to copy and where to paste it.
 >
 > PRIVATE BY DESIGN
-> Everything happens locally in your browser. No account, no ads, no analytics, no tracking.
+> Everything runs locally in your browser. No account, no ads, no analytics, no tracking.
 >
 > FREE
-> Every feature is free. An optional "Support the project" link lets you leave a tip for the developer, Skrabek, via Stripe. Tips don't unlock anything.
+> Every feature is free. An optional "Support the project" link, and a one-time message after a few minutes of use, let you leave a tip for the developer via Stripe. Tips are entirely optional and don't unlock anything.
 >
-> Try it live before installing: https://Skrabek.com/bookmarks-explorer
-
-Replace the last line's URL with the website's final address.
+> Bookmarks Explorer is for people who want a faster, more visual, more controllable way to manage large bookmark collections.
 
 **Category:** Productivity (Tools also fits)
 
