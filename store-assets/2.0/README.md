@@ -79,3 +79,4 @@ All screenshots and tiles are 24-bit PNGs without transparency, as the store req
 - **Remote code:** No.
 - **Data usage:** The extension doesn't collect or transmit user data. Tick nothing in the data-collection list, and certify the three disclosures.
 - **Privacy policy URL:** the website's `privacy.html`.
+- **Support URL:** the website's `support.html`. Contact email: hello@skrabek.com.
