@@ -84,7 +84,8 @@ function setupStoreLinks() {
   }[browser];
   if (!config) return;
   label.textContent = config[0];
-  iconEl.src = `assets/icons/${config[1]}.svg`;
+  // The page may already show this icon: use the same address, so it isn't fetched twice.
+  iconEl.src = document.querySelector(`img[src*="/${config[1]}.svg"]`)?.src || `assets/icons/${config[1]}.svg`;
   if (note) note.textContent = config[2];
 }
 
