@@ -1,5 +1,5 @@
 // Bookmarks Explorer website. Designed by Skrabek.
-const CHROME_WEB_STORE_URL = "#"; // Set to the Chrome Web Store listing once published.
+const CHROME_WEB_STORE_URL = "https://chromewebstore.google.com/detail/bookmarks-explorer/bfjogedkckcnhiodamhckllnmcmlmaee";
 // Optional tip link. Tips are voluntary, go to Skrabek (not Google), and never unlock features.
 const DONATE_URL = "https://buy.stripe.com/8x24gB1M92LG2hneyU8Zq00";
 
