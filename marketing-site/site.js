@@ -413,7 +413,8 @@ function setupHelpFilter() {
     empty.hidden = shown > 0;
   });
   // Deep links like features.html#undo pre-fill the filter.
-  const hash = decodeURIComponent(location.hash.slice(1));
+  let hash = location.hash.slice(1);
+  try { hash = decodeURIComponent(hash); } catch { /* a stray % in the address: use it as it is */ }
   if (hash) {
     input.value = hash;
     input.dispatchEvent(new Event("input"));

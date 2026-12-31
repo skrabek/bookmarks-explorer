@@ -213,7 +213,7 @@ h3 {
 
 @media (prefers-color-scheme: dark) {
   .button-primary {
-    background: #3b7be0;
+    background: #2f6fd6;
   }
 }
 
@@ -224,7 +224,7 @@ h3 {
 
 @media (prefers-color-scheme: dark) {
   .button-primary:hover {
-    background: #2f6fd6;
+    background: #2a63c0;
   }
 }
 
@@ -385,6 +385,12 @@ h3 {
   background: var(--blue);
   color: #fff;
   font-size: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .version-badge span {
+    color: var(--bg);
+  }
 }
 
 .version-badge .lucide {
@@ -1850,8 +1856,14 @@ section {
 }
 
 @media (max-width: 480px) {
+  /* only the icon shows, and screen readers still hear the words */
   .site-nav .store-link span {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .brand span {
@@ -1908,7 +1920,9 @@ section {
   color: var(--muted);
 }
 
+/* darker than other links: the card is tinted */
 .contact-card p a {
+  color: var(--blue-dark);
   font-weight: 700;
 }
 
