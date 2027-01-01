@@ -1,16 +1,22 @@
+<div align="center">
+
+<img src="bookmarks-explorer/icons/icon128.png" width="88" height="88" alt="">
+
 # Bookmarks Explorer
 
 A file-manager-style Chrome extension for browsing, editing, sorting, moving, copying and organizing bookmarks — with drag and drop, double-click editing, multi-level undo, search, dark mode and optional AI-assisted organizing.
 
 **[Try the live demo](https://projects.skrabek.com/bookmarks-explorer/)** · [Add to Chrome](https://chromewebstore.google.com/detail/bookmarks-explorer/bfjogedkckcnhiodamhckllnmcmlmaee) · [More projects](https://projects.skrabek.com/) · Made by [Skrabek](https://skrabek.com/)
 
-[![Dragging a bookmark into a folder, opening the folder, then undoing the move](.github/readme/bookmarks-tidy.gif)](https://projects.skrabek.com/bookmarks-explorer/)
+<a href="https://projects.skrabek.com/bookmarks-explorer/"><img src=".github/readme/bookmarks-move.gif" alt="Dragging a bookmark into a folder, opening the folder, then undoing the move"></a>
+
+</div>
 
 <details>
 <summary><b>Search every folder, and sort one</b></summary>
 <br>
 
-<img src=".github/readme/bookmarks-search.gif" alt="Searching for the word recipe across all folders, then sorting a folder from A to Z">
+<img src=".github/readme/bookmarks-find.gif" alt="Searching for the word recipe across all folders, then sorting a folder from A to Z">
 
 </details>
 
